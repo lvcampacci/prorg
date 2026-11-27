@@ -1,0 +1,1967 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PRORG | Medicina e Segurança do Trabalho</title>
+<meta name="description" content="PRORG - Soluções em Medicina Ocupacional, Engenharia e Segurança do Trabalho.">
+<meta name="theme-color" content="#495393">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --blue: #495393;
+    --blue-dark: #303966;
+    --blue-light: #6976b5;
+    --green: #8fc578;
+    --green-light: #b2dc9f;
+    --white: #ffffff;
+    --bg: #f5f7f5;
+    --text: #20263c;
+    --muted: #73798a;
+    --line: #e7e9ed;
+    --heading: 'Manrope', sans-serif;
+    --font: 'DM Sans', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: var(--font);
+    color: var(--text);
+    background: white;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.container {
+    width: min(1160px, calc(100% - 48px));
+    margin: auto;
+}
+
+.section {
+    padding: 95px 0;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 19px;
+}
+
+.tag::before {
+    content: "";
+    width: 23px;
+    height: 2px;
+    background: var(--green);
+}
+
+h1,h2,h3 {
+    font-family: var(--heading);
+}
+
+.heading {
+    font-size: clamp(34px, 4.2vw, 54px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    font-weight: 800;
+}
+
+.heading span {
+    color: var(--blue);
+}
+
+.description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 23px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: .3s;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-blue {
+    background: var(--blue);
+    color: white;
+}
+
+.btn-blue:hover {
+    background: var(--blue-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(73,83,147,.2);
+}
+
+.btn-white {
+    border: 1px solid rgba(255,255,255,.5);
+    color: white;
+}
+
+.btn-white:hover {
+    background: white;
+    color: var(--blue);
+}
+
+.arrow {
+    font-size: 17px;
+    transition: .3s;
+}
+
+.btn:hover .arrow {
+    transform: translateX(4px);
+}
+
+/* HEADER */
+
+.header {
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    width: 100%;
+    height: 78px;
+    display: flex;
+    align-items: center;
+    transition: .3s;
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid rgba(0,0,0,.04);
+}
+
+.header.scrolled {
+    height: 68px;
+    background: rgba(255,255,255,.96);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 5px 25px rgba(20,30,60,.07);
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 39px;
+    height: 39px;
+    background: var(--blue);
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-family: var(--heading);
+    font-size: 22px;
+    font-weight: 800;
+    border-radius: 5px;
+}
+
+.logo-name {
+    font-family: var(--heading);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--blue);
+}
+
+.logo-name small {
+    display: block;
+    font-family: var(--font);
+    font-size: 8px;
+    letter-spacing: 1.8px;
+    color: #858b9c;
+    font-weight: 700;
+    margin-top: 1px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    font-size: 11px;
+    font-weight: 700;
+    color: #52596b;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+.header .btn {
+    padding: 13px 18px;
+    font-size: 9px;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--blue);
+    width: 42px;
+    height: 42px;
+    border-radius: 4px;
+    font-size: 22px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 680px;
+    height: min(790px, 94svh);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--blue-dark);
+}
+
+.hero-photo {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg,rgba(38,47,91,.96) 0%,rgba(38,47,91,.83) 43%,rgba(38,47,91,.16) 100%),
+        linear-gradient(0deg,rgba(38,47,91,.55),transparent 50%),
+        url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=2000&q=85') center/cover;
+    animation: heroZoom 12s ease-out forwards;
+}
+
+@keyframes heroZoom {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 370px;
+    height: 370px;
+    border: 1px solid rgba(143,197,120,.22);
+    border-radius: 50%;
+    right: -100px;
+    top: 100px;
+    box-shadow: 0 0 0 45px rgba(143,197,120,.035),
+                0 0 0 90px rgba(143,197,120,.025);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 740px;
+    color: white;
+    padding-top: 50px;
+}
+
+.hero-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--green-light);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.7px;
+    margin-bottom: 27px;
+    animation: appear .8s both;
+}
+
+.hero-label span {
+    width: 30px;
+    height: 2px;
+    background: var(--green);
+}
+
+.hero h1 {
+    font-size: clamp(49px, 7vw, 85px);
+    line-height: 1.02;
+    letter-spacing: -5px;
+    font-weight: 800;
+    animation: appear .8s .15s both;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    margin-top: 25px;
+    max-width: 440px;
+    font-size: 15px;
+    line-height: 1.85;
+    color: rgba(255,255,255,.78);
+    animation: appear .8s .3s both;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 32px;
+    animation: appear .8s .45s both;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 0;
+    width: 100%;
+    z-index: 2;
+    color: rgba(255,255,255,.6);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero-bottom .container {
+    display: flex;
+    justify-content: space-between;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* FAIXA DE DIFERENCIAIS */
+
+.highlights {
+    background: white;
+    position: relative;
+    z-index: 3;
+    margin-top: -1px;
+}
+
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    border-bottom: 1px solid var(--line);
+}
+
+.highlight {
+    padding: 27px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-right: 1px solid var(--line);
+}
+
+.highlight:last-child {
+    border: 0;
+}
+
+.highlight-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: #f0f4ec;
+    color: var(--blue);
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+    font-size: 18px;
+}
+
+.highlight strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.highlight small {
+    color: var(--muted);
+    font-size: 9px;
+    display: block;
+    margin-top: 4px;
+}
+
+/* SOBRE */
+
+.about {
+    background: var(--bg);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center;
+}
+
+.about-image {
+    position: relative;
+    height: 460px;
+}
+
+.about-image img {
+    width: 88%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.about-decoration {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    right: 0;
+    bottom: -20px;
+    border: 12px solid var(--green);
+    border-radius: 5px;
+    z-index: -1;
+}
+
+.about-label {
+    position: absolute;
+    bottom: 25px;
+    right: 0;
+    background: var(--blue);
+    color: white;
+    padding: 18px 21px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+.about-copy .description {
+    margin: 22px 0;
+}
+
+.about-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.about-list div {
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    gap: 9px;
+    align-items: center;
+}
+
+.about-list span {
+    color: var(--blue);
+    font-size: 15px;
+}
+
+/* SERVIÇOS */
+
+.services {
+    background: white;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 48px;
+}
+
+.section-header .description {
+    margin-top: 15px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 17px;
+}
+
+.service {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    background: white;
+    transition: .35s;
+}
+
+.service:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 45px rgba(37,48,85,.09);
+    border-color: rgba(73,83,147,.2);
+}
+
+.service-image {
+    height: 190px;
+    overflow: hidden;
+    position: relative;
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s;
+}
+
+.service:hover .service-image img {
+    transform: scale(1.07);
+}
+
+.service-number {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--green);
+    color: var(--blue-dark);
+    font-weight: 800;
+    font-size: 10px;
+    padding: 8px 11px;
+}
+
+.service-body {
+    padding: 22px;
+}
+
+.service-body h3 {
+    font-size: 17px;
+    color: var(--blue-dark);
+    margin-bottom: 10px;
+}
+
+.service-body p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 17px;
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+/* BLOCO DE GESTÃO */
+
+.management {
+    background: var(--blue);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.management::after {
+    content: "PRORG";
+    position: absolute;
+    right: -30px;
+    bottom: -80px;
+    font-family: var(--heading);
+    font-weight: 800;
+    font-size: 220px;
+    color: rgba(255,255,255,.035);
+    pointer-events: none;
+}
+
+.management-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.management .tag {
+    color: var(--green-light);
+}
+
+.management .heading {
+    font-size: clamp(34px,4vw,51px);
+}
+
+.management .heading span {
+    color: var(--green);
+}
+
+.management .description {
+    color: rgba(255,255,255,.72);
+    margin-top: 20px;
+}
+
+.management-items {
+    margin-top: 27px;
+    display: grid;
+    gap: 17px;
+}
+
+.management-item {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.management-item i {
+    width: 35px;
+    height: 35px;
+    border: 1px solid rgba(143,197,120,.6);
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-style: normal;
+}
+
+.management-item strong {
+    font-size: 12px;
+}
+
+.management-item small {
+    display: block;
+    margin-top: 4px;
+    color: rgba(255,255,255,.62);
+    font-size: 10px;
+}
+
+.management-visual {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 8px;
+    padding: 27px;
+    backdrop-filter: blur(10px);
+}
+
+.panel-top {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.panel-top span {
+    color: var(--green);
+}
+
+.panel-row {
+    padding: 17px 0;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.panel-row:last-child {
+    border: 0;
+}
+
+.panel-row div:first-child {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.panel-row small {
+    color: rgba(255,255,255,.55);
+    font-size: 9px;
+}
+
+.panel-track {
+    height: 5px;
+    background: rgba(255,255,255,.12);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.panel-track span {
+    height: 100%;
+    display: block;
+    background: var(--green);
+    border-radius: 10px;
+}
+
+.panel-note {
+    font-size: 9px;
+    line-height: 1.6;
+    color: rgba(255,255,255,.55);
+    margin-top: 15px;
+}
+
+/* SEGMENTOS */
+
+.segments {
+    background: var(--bg);
+}
+
+.segments-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 13px;
+}
+
+.segment {
+    position: relative;
+    height: 215px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: var(--blue);
+}
+
+.segment img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s;
+}
+
+.segment:hover img {
+    transform: scale(1.08);
+}
+
+.segment::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg,rgba(32,41,82,.9),transparent 80%);
+}
+
+.segment h3 {
+    position: absolute;
+    z-index: 1;
+    bottom: 19px;
+    left: 18px;
+    color: white;
+    font-size: 14px;
+}
+
+/* PESSOAS */
+
+.people {
+    background: white;
+}
+
+.people-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.people-image {
+    height: 420px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.people-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.people-copy .description {
+    margin-top: 20px;
+}
+
+.people-quote {
+    margin-top: 25px;
+    padding: 16px 20px;
+    border-left: 3px solid var(--green);
+    background: var(--bg);
+    color: var(--blue);
+    font-family: var(--heading);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+/* CTA */
+
+.cta {
+    background: #303966;
+    color: white;
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    right: -130px;
+    top: -210px;
+    border: 1px solid rgba(143,197,120,.25);
+    border-radius: 50%;
+    box-shadow: 0 0 0 45px rgba(143,197,120,.04),
+                0 0 0 90px rgba(143,197,120,.03);
+}
+
+.cta-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.cta .tag {
+    color: var(--green);
+}
+
+.cta h2 {
+    font-size: clamp(34px,4.5vw,53px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+.cta h2 span {
+    color: var(--green);
+}
+
+.cta p {
+    font-size: 12px;
+    color: rgba(255,255,255,.7);
+    margin-top: 14px;
+    line-height: 1.7;
+}
+
+.cta .btn {
+    background: var(--green);
+    color: var(--blue-dark);
+    flex-shrink: 0;
+}
+
+.cta .btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+.footer {
+    background: #242d50;
+    color: white;
+    padding: 60px 0 22px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 35px;
+    padding-bottom: 42px;
+}
+
+.footer .logo-name {
+    color: white;
+}
+
+.footer .logo-name small {
+    color: var(--green);
+}
+
+.footer-about p {
+    color: rgba(255,255,255,.6);
+    font-size: 11px;
+    line-height: 1.8;
+    max-width: 260px;
+    margin-top: 20px;
+}
+
+.footer h4 {
+    color: var(--green);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.footer-column a,
+.footer-column p {
+    display: block;
+    font-size: 11px;
+    color: rgba(255,255,255,.68);
+    margin-bottom: 13px;
+    line-height: 1.6;
+    transition: .3s;
+    overflow-wrap: anywhere;
+}
+
+.footer-column a:hover {
+    color: var(--green);
+}
+
+.footer-bottom {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.12);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: rgba(255,255,255,.5);
+    font-size: 9px;
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 900;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #25d366;
+    color: white;
+    font-size: 25px;
+    box-shadow: 0 6px 25px rgba(0,0,0,.2);
+    transition: .3s;
+}
+
+.whatsapp:hover {
+    transform: translateY(-5px);
+}
+
+/* PROGRESSO */
+
+.progress {
+    height: 3px;
+    width: 0;
+    background: var(--green);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1100;
+}
+
+/* ANIMAÇÕES */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .75s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 { transition-delay: .12s; }
+.delay-2 { transition-delay: .22s; }
+
+/* RESPONSIVIDADE */
+
+@media(max-width:1000px) {
+    .nav-links { gap: 15px; }
+    .nav-links a { font-size: 10px; }
+    .header .btn { display: none; }
+    .about-grid,.management-grid,.people-grid { gap: 40px; }
+    .footer-grid { gap: 22px; }
+}
+
+@media(max-width:760px) {
+    .container { width: calc(100% - 38px); }
+    .section { padding: 72px 0; }
+
+    .menu-toggle {
+        display: block;
+        cursor: pointer;
+    }
+
+    .nav-links {
+        position: fixed;
+        inset: 0;
+        background: white;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 50px;
+        gap: 26px;
+        transform: translateX(100%);
+        transition: .35s;
+        z-index: -1;
+    }
+
+    .nav-links.active {
+        transform: translateX(0);
+    }
+
+    .nav-links a {
+        font-size: 22px;
+        font-family: var(--heading);
+        color: var(--blue);
+    }
+
+    body.menu-open { overflow: hidden; }
+
+    .hero {
+        height: 760px;
+        height: 100svh;
+        min-height: 640px;
+    }
+
+    .hero-photo {
+        background-image:
+            linear-gradient(90deg,rgba(38,47,91,.93),rgba(38,47,91,.6)),
+            url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85');
+        background-position: 60% center;
+    }
+
+    .hero h1 {
+        font-size: clamp(46px,9vw,70px);
+        letter-spacing: -3px;
+    }
+
+    .hero p { font-size: 13px; }
+
+    .highlights-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .highlight:nth-child(2) { border-right: 0; }
+    .highlight:nth-child(1),.highlight:nth-child(2) {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .about-grid,.management-grid,.people-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image { height: 390px; }
+
+    .services-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .service-image { height: 155px; }
+    .service-body { padding: 16px; }
+
+    .management-visual { margin-top: 10px; }
+
+    .segments-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .segment { height: 180px; }
+
+    .people-image { height: 350px; }
+
+    .cta-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width:480px) {
+    .container { width: calc(100% - 34px); }
+
+    .logo-name { font-size: 19px; }
+
+    .hero h1 { font-size: 47px; }
+    .hero-actions {
+        flex-direction: column;
+        max-width: 280px;
+    }
+
+    .hero-actions .btn { width: 100%; }
+
+    .hero-bottom { font-size: 8px; }
+
+    .heading {
+        font-size: 36px;
+        letter-spacing: -1.5px;
+    }
+
+    .highlights-grid { grid-template-columns: 1fr 1fr; }
+    .highlight { padding: 18px 8px; gap: 9px; }
+    .highlight-icon { width: 31px; height: 31px; }
+    .highlight strong { font-size: 9px; }
+    .highlight small { font-size: 8px; }
+
+    .about-image { height: 310px; }
+    .about-list { grid-template-columns: 1fr; }
+
+    .services-grid { grid-template-columns: 1fr; }
+    .service-image { height: 190px; }
+
+    .segments-grid { gap: 8px; }
+    .segment { height: 145px; }
+    .segment h3 { font-size: 11px; left: 12px; bottom: 12px; }
+
+    .people-image { height: 290px; }
+
+    .cta h2 { font-size: 38px; }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 15px;
+    }
+
+    .footer-about { grid-column: span 2; }
+
+    .footer-bottom {
+        flex-direction: column;
+        line-height: 1.7;
+    }
+
+    .whatsapp {
+        right: 15px;
+        bottom: 15px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- =========================================
+     CABEÇALHO
+========================================= -->
+
+<header class="header" id="header">
+    <div class="container nav">
+
+        <a href="#inicio" class="logo" aria-label="PRORG - Início">
+            <div class="logo-icon">P</div>
+            <div class="logo-name">
+                PRORG
+                <small>SAÚDE E SEGURANÇA DO TRABALHO</small>
+            </div>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#inicio">Início</a>
+            <a href="#empresa">A PRORG</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#gestao">Gestão SST</a>
+            <a href="#segmentos">Segmentos</a>
+            <a href="#contato">Contato</a>
+        </nav>
+
+        <a href="#contato" class="btn btn-blue">
+            Solicitar orçamento <span class="arrow">↗</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </div>
+</header>
+
+<main>
+
+<!-- =========================================
+     HERO
+========================================= -->
+
+<section class="hero" id="inicio">
+
+    <div class="hero-photo"></div>
+
+    <div class="container">
+        <div class="hero-content">
+
+            <div class="hero-label">
+                <span></span>
+                PRORG · MEDICINA E SEGURANÇA DO TRABALHO
+            </div>
+
+            <h1>
+                CUIDAR DE PESSOAS.
+                <span>FORTALECER EMPRESAS.</span>
+            </h1>
+
+            <p>
+                Soluções completas em Saúde Ocupacional e Segurança
+                do Trabalho para empresas que valorizam pessoas,
+                prevenção e gestão eficiente.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#contato" class="btn btn-blue"
+                   style="background:var(--green);color:var(--blue-dark)">
+                    Fale com a PRORG <span class="arrow">↗</span>
+                </a>
+
+                <a href="#servicos" class="btn btn-white">
+                    Conheça os serviços <span class="arrow">↓</span>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="hero-bottom">
+        <div class="container">
+            <span>SAÚDE · ENGENHARIA · PREVENÇÃO</span>
+            <span>SEGURANÇA QUE FAZ A DIFERENÇA ↓</span>
+        </div>
+    </div>
+
+</section>
+
+<!-- =========================================
+     DIFERENCIAIS
+========================================= -->
+
+<section class="highlights">
+    <div class="container highlights-grid">
+
+        <div class="highlight">
+            <div class="highlight-icon">⌖</div>
+            <div>
+                <strong>Atendimento especializado</strong>
+                <small>Suporte técnico em SST</small>
+            </div>
+        </div>
+
+        <div class="highlight">
+            <div class="highlight-icon">◇</div>
+            <div>
+                <strong>Soluções integradas</strong>
+                <small>Saúde e segurança</small>
+            </div>
+        </div>
+
+        <div class="highlight">
+            <div class="highlight-icon">▤</div>
+            <div>
+                <strong>Gestão documental</strong>
+                <small>Organização e controle</small>
+            </div>
+        </div>
+
+        <div class="highlight">
+            <div class="highlight-icon">✓</div>
+            <div>
+                <strong>Foco em prevenção</strong>
+                <small>Valorização da vida</small>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================================
+     SOBRE A PRORG
+========================================= -->
+
+<section class="section about" id="empresa">
+    <div class="container about-grid">
+
+        <div class="about-image reveal">
+            <img
+                src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1000&q=85"
+                alt="Profissional realizando inspeção técnica industrial"
+                loading="lazy">
+
+            <div class="about-decoration"></div>
+            <div class="about-label">PRORG / NOSSO COMPROMISSO</div>
+        </div>
+
+        <div class="about-copy reveal">
+            <div class="tag">SOBRE A PRORG</div>
+
+            <h2 class="heading">
+                SEGURANÇA NÃO É APENAS UMA OBRIGAÇÃO.
+                <span>É UMA DECISÃO ESTRATÉGICA.</span>
+            </h2>
+
+            <p class="description">
+                A PRORG atua com soluções em Medicina e Segurança
+                do Trabalho, conectando conhecimento técnico,
+                prevenção e gestão para atender às necessidades
+                de empresas de diferentes segmentos.
+            </p>
+
+            <p class="description">
+                Nosso propósito é contribuir para ambientes
+                profissionais mais seguros, organizados e preparados.
+            </p>
+
+            <div class="about-list">
+                <div><span>✓</span> Medicina ocupacional</div>
+                <div><span>✓</span> Engenharia de segurança</div>
+                <div><span>✓</span> Gestão de riscos</div>
+                <div><span>✓</span> Consultoria especializada</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================================
+     SERVIÇOS
+========================================= -->
+
+<section class="section services" id="servicos">
+    <div class="container">
+
+        <div class="section-header reveal">
+            <div class="tag">SOLUÇÕES PRORG</div>
+            <h2 class="heading">
+                TUDO O QUE SUA EMPRESA PRECISA EM
+                <span>SST.</span>
+            </h2>
+            <p class="description">
+                Uma estrutura completa de serviços para cuidar
+                da saúde ocupacional, dos riscos e da segurança
+                dos trabalhadores.
+            </p>
+        </div>
+
+        <div class="services-grid">
+
+            <article class="service reveal">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=85"
+                         alt="Medicina ocupacional" loading="lazy">
+                    <span class="service-number">01</span>
+                </div>
+                <div class="service-body">
+                    <h3>Medicina Ocupacional</h3>
+                    <p>PCMSO, exames admissionais, periódicos, demissionais, retorno ao trabalho e ASO.</p>
+                    <a href="#contato" class="service-link">Saiba mais ↗</a>
+                </div>
+            </article>
+
+            <article class="service reveal delay-1">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=85"
+                         alt="Engenharia de segurança" loading="lazy">
+                    <span class="service-number">02</span>
+                </div>
+                <div class="service-body">
+                    <h3>Gestão de Riscos</h3>
+                    <p>PGR, LTCAT, avaliações ambientais e identificação de riscos ocupacionais.</p>
+                    <a href="#contato" class="service-link">Saiba mais ↗</a>
+                </div>
+            </article>
+
+            <article class="service reveal delay-2">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=85"
+                         alt="Documentação técnica" loading="lazy">
+                    <span class="service-number">03</span>
+                </div>
+                <div class="service-body">
+                    <h3>Laudos e Documentos</h3>
+                    <p>PPP, AEP, laudos técnicos e documentação de Segurança e Saúde do Trabalho.</p>
+                    <a href="#contato" class="service-link">Saiba mais ↗</a>
+                </div>
+            </article>
+
+            <article class="service reveal">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=85"
+                         alt="Gestão digital" loading="lazy">
+                    <span class="service-number">04</span>
+                </div>
+                <div class="service-body">
+                    <h3>eSocial SST</h3>
+                    <p>Gestão e envio dos eventos S-2210, S-2220 e S-2240.</p>
+                    <a href="#contato" class="service-link">Saiba mais ↗</a>
+                </div>
+            </article>
+
+            <article class="service reveal delay-1">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=85"
+                         alt="Treinamento profissional" loading="lazy">
+                    <span class="service-number">05</span>
+                </div>
+                <div class="service-body">
+                    <h3>Treinamentos</h3>
+                    <p>Capacitações, orientações e treinamentos de segurança do trabalho.</p>
+                    <a href="#contato" class="service-link">Saiba mais ↗</a>
+                </div>
+            </article>
+
+            <article class="service reveal delay-2">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=85"
+                         alt="Equipe profissional" loading="lazy">
+                    <span class="service-number">06</span>
+                </div>
+                <div class="service-body">
+                    <h3>Riscos Psicossociais</h3>
+                    <p>Avaliação e gerenciamento dos fatores de riscos psicossociais relacionados ao trabalho.</p>
+                    <a href="#contato" class="service-link">Saiba mais ↗</a>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================================
+     GESTÃO SST
+========================================= -->
+
+<section class="section management" id="gestao">
+    <div class="container management-grid">
+
+        <div class="reveal">
+            <div class="tag">GESTÃO E CONFORMIDADE</div>
+
+            <h2 class="heading">
+                SUA EMPRESA MAIS ORGANIZADA.
+                <span>SUA GESTÃO MAIS SEGURA.</span>
+            </h2>
+
+            <p class="description">
+                Acompanhar exames, documentos, riscos e obrigações
+                legais faz parte de uma gestão eficiente.
+                A PRORG oferece suporte técnico para integrar
+                essas demandas e facilitar a rotina empresarial.
+            </p>
+
+            <div class="management-items">
+
+                <div class="management-item">
+                    <i>✓</i>
+                    <div>
+                        <strong>Organização documental</strong>
+                        <small>Gestão das informações de SST.</small>
+                    </div>
+                </div>
+
+                <div class="management-item">
+                    <i>✓</i>
+                    <div>
+                        <strong>Acompanhamento ocupacional</strong>
+                        <small>Controle das demandas de saúde.</small>
+                    </div>
+                </div>
+
+                <div class="management-item">
+                    <i>✓</i>
+                    <div>
+                        <strong>Suporte técnico</strong>
+                        <small>Orientação e gestão de obrigações.</small>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="management-visual reveal delay-1">
+
+            <div class="panel-top">
+                <span>PRORG / GESTÃO SST</span>
+                <span>INTERFACE ILUSTRATIVA</span>
+            </div>
+
+            <div class="panel-row">
+                <div>
+                    <strong>Saúde ocupacional</strong>
+                    <small>Exames e acompanhamento</small>
+                </div>
+                <div class="panel-track"><span style="width:85%"></span></div>
+            </div>
+
+            <div class="panel-row">
+                <div>
+                    <strong>Documentação técnica</strong>
+                    <small>Organização e controle</small>
+                </div>
+                <div class="panel-track"><span style="width:72%"></span></div>
+            </div>
+
+            <div class="panel-row">
+                <div>
+                    <strong>Gestão de riscos</strong>
+                    <small>Identificação e prevenção</small>
+                </div>
+                <div class="panel-track"><span style="width:92%"></span></div>
+            </div>
+
+            <div class="panel-row">
+                <div>
+                    <strong>Eventos eSocial</strong>
+                    <small>Integração de informações</small>
+                </div>
+                <div class="panel-track"><span style="width:78%"></span></div>
+            </div>
+
+            <p class="panel-note">
+                Representação visual conceitual. As barras são
+                elementos decorativos e não representam indicadores,
+                resultados ou dados reais da PRORG.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================================
+     SEGMENTOS
+========================================= -->
+
+<section class="section segments" id="segmentos">
+    <div class="container">
+
+        <div class="section-header reveal">
+            <div class="tag">SEGMENTOS ATENDIDOS</div>
+            <h2 class="heading">
+                SOLUÇÕES PARA DIFERENTES
+                <span>REALIDADES EMPRESARIAIS.</span>
+            </h2>
+            <p class="description">
+                Cada atividade possui necessidades específicas.
+                A gestão de SST deve acompanhar essa realidade.
+            </p>
+        </div>
+
+        <div class="segments-grid">
+
+            <div class="segment reveal">
+                <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=700&q=85"
+                     alt="Indústria" loading="lazy">
+                <h3>Indústrias</h3>
+            </div>
+
+            <div class="segment reveal delay-1">
+                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=85"
+                     alt="Construção civil" loading="lazy">
+                <h3>Construção civil</h3>
+            </div>
+
+            <div class="segment reveal delay-2">
+                <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=85"
+                     alt="Logística" loading="lazy">
+                <h3>Logística</h3>
+            </div>
+
+            <div class="segment reveal">
+                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=85"
+                     alt="Empresas corporativas" loading="lazy">
+                <h3>Corporativo</h3>
+            </div>
+
+            <div class="segment reveal delay-1">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=85"
+                     alt="Comércio" loading="lazy">
+                <h3>Comércio e serviços</h3>
+            </div>
+
+            <div class="segment reveal delay-2">
+                <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=700&q=85"
+                     alt="Ambiente empresarial" loading="lazy">
+                <h3>Outros segmentos</h3>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================================
+     HUMANIZAÇÃO
+========================================= -->
+
+<section class="section people">
+    <div class="container people-grid">
+
+        <div class="people-image reveal">
+            <img
+                src="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=1000&q=85"
+                alt="Profissionais trabalhando em equipe"
+                loading="lazy">
+        </div>
+
+        <div class="people-copy reveal delay-1">
+            <div class="tag">NOSSO PROPÓSITO</div>
+
+            <h2 class="heading">
+                EMPRESAS SÃO FEITAS DE PESSOAS.
+                <span>E ELAS MERECEM CUIDADO.</span>
+            </h2>
+
+            <p class="description">
+                Por trás de cada atividade, existe um profissional.
+                Por trás de cada processo, existem pessoas que
+                precisam trabalhar em ambientes seguros e preparados.
+            </p>
+
+            <div class="people-quote">
+                PRORG — Tecnologia, conhecimento e segurança
+                a serviço da vida.
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================================
+     CHAMADA FINAL
+========================================= -->
+
+<section class="cta" id="contato">
+    <div class="container cta-content">
+
+        <div>
+            <div class="tag">VAMOS CONVERSAR?</div>
+
+            <h2>
+                SUA EMPRESA MERECE UMA GESTÃO DE SST
+                <span>MAIS EFICIENTE.</span>
+            </h2>
+
+            <p>
+                Conheça as soluções da PRORG e encontre o suporte
+                ideal para a sua empresa.
+            </p>
+        </div>
+
+        <a href="#" class="btn whatsapp-link">
+            Fale com um especialista <span class="arrow">↗</span>
+        </a>
+
+    </div>
+</section>
+
+</main>
+
+<!-- =========================================
+     RODAPÉ
+========================================= -->
+
+<footer class="footer">
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-about">
+                <a href="#inicio" class="logo">
+                    <div class="logo-icon">P</div>
+                    <div class="logo-name">
+                        PRORG
+                        <small>SAÚDE E SEGURANÇA DO TRABALHO</small>
+                    </div>
+                </a>
+
+                <p>
+                    Soluções em Medicina Ocupacional e Segurança
+                    do Trabalho. Conhecimento técnico, prevenção
+                    e valorização da vida.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Navegação</h4>
+                <a href="#inicio">Início</a>
+                <a href="#empresa">A PRORG</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#gestao">Gestão SST</a>
+                <a href="#segmentos">Segmentos</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Soluções</h4>
+                <a href="#servicos">Medicina ocupacional</a>
+                <a href="#servicos">Gestão de riscos</a>
+                <a href="#servicos">Laudos e documentos</a>
+                <a href="#servicos">eSocial SST</a>
+                <a href="#servicos">Treinamentos</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Contato</h4>
+                <a href="#" class="whatsapp-link">WhatsApp</a>
+                <a href="#" class="email-link">E-mail</a>
+                <p class="phone-text">Telefone a configurar</p>
+                <p class="address-text">Endereço a configurar</p>
+                <a href="#" class="instagram-link" target="_blank" rel="noopener">Instagram</a>
+                <a href="#" class="linkedin-link" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="#" class="privacy-link">Política de privacidade</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span id="year"></span> PRORG. Todos os direitos reservados.</span>
+            <span>SAÚDE · TECNOLOGIA · SEGURANÇA</span>
+        </div>
+
+    </div>
+</footer>
+
+<!-- WHATSAPP FLUTUANTE -->
+
+<a href="#" class="whatsapp whatsapp-link" aria-label="WhatsApp PRORG">
+    <svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor" aria-hidden="true">
+        <path d="M16 .5A15.4 15.4 0 0 0 2.7 23.7L.5 31.5l8-2.1A15.5 15.5 0 1 0 16 .5zm0 28.1c-2.4 0-4.7-.7-6.7-2l-.5-.3-4.7 1.2 1.2-4.6-.3-.5a12.7 12.7 0 1 1 11 6.2zm7-9.5c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.1 0 1.8 1.4 3.5 1.6 3.8.2.3 2.7 4.1 6.5 5.7.9.4 1.6.6 2.2.7.9.3 1.8.2 2.5.1.8-.1 2.2-.9 2.5-1.7.3-.9.3-1.6.2-1.7-.1-.2-.4-.3-.8-.5z"/>
+    </svg>
+</a>
+
+<script>
+/* =========================================
+   CONFIGURAÇÕES COMERCIAIS PRORG
+   EDITE SOMENTE NESTE BLOCO
+========================================= */
+
+const CONFIG = {
+
+    empresa: "PRORG",
+
+    // Formato: DDI + DDD + número, sem espaços.
+    whatsapp: "",
+
+    mensagem: "Olá! Gostaria de conhecer as soluções da PRORG em Medicina e Segurança do Trabalho.",
+
+    email: "",
+
+    telefone: "",
+
+    endereco: "",
+
+    instagram: "",
+
+    linkedin: "",
+
+    privacidade: ""
+
+};
+
+
+/* =========================================
+   CONTATOS E LINKS
+========================================= */
+
+document.querySelectorAll(".email-link").forEach(el => {
+    if (CONFIG.email) {
+        el.href = "mailto:" + CONFIG.email;
+        el.textContent = CONFIG.email;
+    } else {
+        el.hidden = true;
+    }
+});
+
+document.querySelectorAll(".phone-text").forEach(el => {
+    el.textContent = CONFIG.telefone
+        ? "Telefone: " + CONFIG.telefone
+        : "";
+});
+
+document.querySelectorAll(".address-text").forEach(el => {
+    el.textContent = CONFIG.endereco
+        ? "Endereço: " + CONFIG.endereco
+        : "";
+});
+
+document.querySelectorAll(".instagram-link").forEach(el => {
+    if (CONFIG.instagram) el.href = CONFIG.instagram;
+    else el.hidden = true;
+});
+
+document.querySelectorAll(".linkedin-link").forEach(el => {
+    if (CONFIG.linkedin) el.href = CONFIG.linkedin;
+    else el.hidden = true;
+});
+
+document.querySelectorAll(".privacy-link").forEach(el => {
+    if (CONFIG.privacidade) el.href = CONFIG.privacidade;
+    else el.hidden = true;
+});
+
+
+/* =========================================
+   WHATSAPP
+========================================= */
+
+document.querySelectorAll(".whatsapp-link").forEach(link => {
+
+    if (CONFIG.whatsapp) {
+
+        const numero = CONFIG.whatsapp.replace(/\D/g, "");
+
+        link.href = "https://wa.me/" + numero +
+            "?text=" + encodeURIComponent(CONFIG.mensagem);
+
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+    } else {
+
+        link.href = "#contato";
+
+        link.addEventListener("click", event => {
+            event.preventDefault();
+            alert("Configure o número do WhatsApp no bloco CONFIG no final do HTML.");
+        });
+
+    }
+});
+
+
+/* =========================================
+   MENU MOBILE
+========================================= */
+
+const toggle = document.getElementById("menuToggle");
+const menu = document.getElementById("navLinks");
+
+function closeMenu() {
+    menu.classList.remove("active");
+    document.body.classList.remove("menu-open");
+    toggle.textContent = "☰";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Abrir menu");
+}
+
+toggle.addEventListener("click", () => {
+
+    const open = menu.classList.toggle("active");
+
+    document.body.classList.toggle("menu-open", open);
+
+    toggle.textContent = open ? "✕" : "☰";
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+
+});
+
+menu.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
+});
+
+
+/* =========================================
+   HEADER E BARRA DE PROGRESSO
+========================================= */
+
+const header = document.getElementById("header");
+const progress = document.getElementById("progress");
+
+function updateScroll() {
+
+    header.classList.toggle("scrolled", window.scrollY > 40);
+
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+
+    const percentage = total > 0
+        ? (window.scrollY / total) * 100
+        : 0;
+
+    progress.style.width = percentage + "%";
+}
+
+window.addEventListener("scroll", updateScroll, {passive:true});
+updateScroll();
+
+
+/* =========================================
+   ANIMAÇÕES DE ROLAGEM
+========================================= */
+
+const elements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver((entries, obs) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                obs.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: .12,
+        rootMargin: "0px 0px -30px 0px"
+    });
+
+    elements.forEach(element => observer.observe(element));
+
+} else {
+
+    elements.forEach(element => element.classList.add("visible"));
+
+}
+
+
+/* =========================================
+   ANO DO RODAPÉ
+========================================= */
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
